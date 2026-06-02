@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <meta name="description" content="Agro Forte - Estufas sustentáveis para restaurantes, famílias rurais, escolas, moradores urbanos e pequenos agricultores. Equilíbrio entre produção e meio ambiente.">
+    <meta name="author" content="Agro Forte">
+    <title>Agro Forte | Estufas para todos - Futuro Sustentável</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800;14..32,900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: #fefdf6;
+            color: #1a2e1a;
+            line-height: 1.5;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 28px;
+        }
+
+        /* ========== HEADER + HERO UNIFICADOS - GRADIENTE TOPO->BASE ========== */
+        .header-hero-unificado {
+            background: linear-gradient(180deg, #0a3b0a 0%, #1a6b1a 55%, #c2e0b9 100%);
+            margin-bottom: 40px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+            border-radius: 0;
+        }
+
+        .header {
+            background: transparent;
+            padding: 20px 0 0 0;
+            position: relative;
+            z-index: 10;
+        }
+
+        .header-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .logo h1 {
+            font-size: 2.4rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            color: white;
+            background: linear-gradient(135deg, #ffffff, #f9f5cf);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            text-shadow: none;
+            display: inline-block;
+        }
+        @supports not (background-clip: text) {
+            .logo h1 {
+                color: white;
+                text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+            }
+        }
+
+        .logo p {
+            font-size: 0.85rem;
+            opacity: 0.95;
+            color: #f9f5cf;
+            margin-top: 4px;
+        }
+
+        /* ========== NAVEGAÇÃO COM ESTILO MAIS HORIZONTAL ========== */
+        .nav {
+            display: flex;
+            gap: 15px;
+        }
+
+        .nav a {
+            position: relative;
+            display: inline-block;
+            text-decoration: none;
+            color: white;
+            font-weight: 600;
+            font-size: 0.95rem;
+            letter-spacing: 1.5px;
+            padding: 8px 24px;
+            text-transform: uppercase;
+            background: transparent;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            min-width: auto;
+            text-align: center;
+            border-radius: 0;
+            line-height: 1.2;
+        }
+
+        .nav a:hover {
+            color: #f9c74f;
+            transform: translateY(-2px);
+        }
+
+        .nav a::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 2px;
+            background-color: #f9c74f;
+            transition: all 0.4s ease;
+            z-index: 1;
+            border-radius: 0;
+        }
+
+        .nav a:hover::before {
+            left: 0;
+        }
+
+        .nav a::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            right: -100%;
+            width: 100%;
+            height: 2px;
+            background-color: #f9c74f;
+            transition: all 0.4s ease;
+            z-index: 1;
+            border-radius: 0;
+        }
+
+        .nav a:hover::after {
+            right: 0;
+        }
+
+        .nav a .nav-line-left {
+            position: absolute;
+            top: -100%;
+            left: 0;
+            width: 2px;
+            height: 100%;
+            background-color: #f9c74f;
+            transition: all 0.4s ease;
+            z-index: 1;
+            border-radius: 0;
+        }
+
+        .nav a:hover .nav-line-left {
+            top: 0;
+        }
+
+        .nav a .nav-line-right {
+            position: absolute;
+            bottom: -100%;
+            right: 0;
+            width: 2px;
+            height: 100%;
+            background-color: #f9c74f;
+            transition: all 0.4s ease;
+            z-index: 1;
+            border-radius: 0;
+        }
+
+        .nav a:hover .nav-line-right {
+            bottom: 0;
+        }
+
+        .nav a span.nav-text {
+            position: relative;
+            z-index: 2;
+            transition: color 0.3s ease;
+        }
+
+        .nav a:hover span.nav-text {
+            color: #f9c74f;
+        }
+
+        .nav a:hover {
+            border-bottom: none;
+        }
+
+        .menu-mobile {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.8rem;
+            cursor: pointer;
+            padding: 8px;
+            transition: 0.2s;
+        }
+        .menu-mobile:hover {
+            opacity: 0.8;
+            transform: scale(1.05);
+        }
+
+        /* HERO integrado */
+        .hero {
+            background: transparent;
+            text-align: center;
+            padding: 30px 20px 65px 20px;
+            color: white;
+        }
+
+        .hero h2 {
+            font-size: 2.6rem;
+            color: white;
+            max-width: 900px;
+            margin: 0 auto;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            border-radius: 0;
+            white-space: nowrap;
+        }
+
+        @media (max-width: 900px) {
+            .hero h2 {
+                white-space: normal;
+                font-size: 2.2rem;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .logo h1 {
+                font-size: 1.9rem;
+            }
+            .hero h2 {
+                font-size: 1.6rem;
+                white-space: normal;
+            }
+            .nav a {
+                padding: 6px 16px;
+                font-size: 0.8rem;
+                letter-spacing: 1px;
+            }
+        }
+
+        /* ========== SEÇÕES ========== */
+        section {
+            margin: 70px 0;
+        }
+
+        .section-title {
+            font-size: 2.2rem;
+            color: #1c5e1c;
+            margin-bottom: 40px;
+            border-left: 8px solid #f9c74f;
+            padding-left: 24px;
+        }
+
+        /* Grid de cards - Gap de 150px entre os cards */
+        .cards-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 150px;
+            justify-content: center;
+            margin-top: 20px;
+            align-items: flex-start;
+        }
+
+        /* ========== CARDS EXPANSIVOS - 300x400 (sem margens extras) ========== */
+        .card-expansivo {
+            position: relative;
+            width: 300px;
+            height: 400px;
+            background-color: #1a6b1a;
+            box-shadow: 0px 30px 30px rgba(0,0,0,0.2);
+            border-radius: 0;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .card-expansivo .imgbox {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            transition: 0.5s;
+        }
+
+        .card-expansivo .imgbox img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: 0.5s;
+        }
+
+        .card-expansivo:hover .imgbox img {
+            opacity: 0;
+        }
+
+        .card-expansivo .content-expansivo {
+            position: absolute;
+            bottom: 0;
+            width: 80%;
+            background: white;
+            left: 10%;
+            text-align: center;
+            transition: 0.5s;
+            overflow: hidden;
+            border-radius: 0;
+            height: 65px;
+            padding: 10px 0;
+        }
+
+        .card-expansivo:hover .content-expansivo {
+            height: 100%;
+            width: 100%;
+            left: 0;
+            border-radius: 0;
+            padding: 20px 0;
+        }
+
+        .card-expansivo .content-expansivo h3 {
+            font-size: 1.4rem;
+            text-transform: uppercase;
+            margin: 15px 0 10px 0;
+            color: #1a6b1a;
+            font-weight: 700;
+            line-height: 1.2;
+            white-space: normal;
+            word-wrap: break-word;
+        }
+
+        .card-expansivo .content-expansivo .descricao-card {
+            width: 90%;
+            margin: 8px auto;
+            font-size: 0.9rem;
+            transition: 0.5s;
+            opacity: 0;
+            color: #2b442b;
+            line-height: 1.4;
+        }
+
+        .card-expansivo .content-expansivo p.descricao-card {
+            font-size: 0.85rem;
+            margin: 5px auto;
+        }
+
+        .card-expansivo .content-expansivo .btn-solucao-card {
+            text-decoration: none;
+            background: white;
+            color: #1a2e1a;
+            padding: 8px 18px;
+            display: inline-block;
+            margin-top: 8px;
+            margin-bottom: 15px;
+            transition: all 0.2s ease;
+            opacity: 0;
+            border: 2px solid #f9c74f;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 600;
+            font-family: inherit;
+            letter-spacing: 0.5px;
+        }
+
+        .card-expansivo .content-expansivo .btn-solucao-card:hover {
+            background: #f9c74f;
+            color: white;
+            border: 2px solid #f9c74f;
+            transform: scale(1.02);
+            transition: all 0.15s ease;
+        }
+
+        .card-expansivo:hover .descricao-card,
+        .card-expansivo:hover .btn-solucao-card {
+            opacity: 1;
+            transition-delay: 0.3s;
+        }
+
+        /* ========== CARDS COM EFEITO 3D - 400x300 COM MARGENS SUPERIOR E INFERIOR ========== */
+        .card-3d {
+            position: relative;
+            cursor: pointer;
+            width: 400px;
+            height: 300px;
+            overflow: visible;
+            /* Margens apenas para os cards 3D */
+            margin-top: 30px;
+            margin-bottom: 30px;
+        }
+
+        /* FACE 1 - PARTE DA FRENTE (COM IMAGEM E TÍTULO) */
+        .face1 {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #1a6b1a;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: transform 0.4s ease-in-out;
+            z-index: 2;
+            transform: translateY(0);
+        }
+
+        /* No hover, a face1 sobe 150px */
+        .card-3d:hover .face1 {
+            transform: translateY(-150px);
+            background-color: #f9c74f;
+        }
+
+        .face1 .imgbox {
+            text-align: center;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .face1 img {
+            width: 80%;
+            max-width: 80%;
+            height: auto;
+            margin-bottom: 15px;
+            object-fit: contain;
+        }
+
+        .face1 h3 {
+            margin: 10px 0 0;
+            padding: 0;
+            color: white;
+            text-align: center;
+            font-size: 1.6rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        /* FACE 2 - PARTE DE TRÁS (COM TEXTO E BOTÃO) */
+        .face2 {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            box-sizing: border-box;
+            padding: 30px;
+            transition: transform 0.4s ease-in-out;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            z-index: 1;
+            transform: translateY(0);
+        }
+
+        /* No hover, a face2 desce 150px */
+        .card-3d:hover .face2 {
+            transform: translateY(150px);
+        }
+
+        .face2 .content p {
+            margin: 0;
+            padding: 0;
+            color: #2b442b;
+            font-size: 0.95rem;
+            line-height: 1.5;
+            margin-bottom: 20px;
+        }
+
+        .face2 .content .descricao-destaque-3d {
+            font-weight: 600;
+            color: #1a6b1a;
+            margin-bottom: 10px;
+            font-size: 1rem;
+        }
+
+        .face2 .btn-solucao-3d {
+            margin: 15px 0 0;
+            display: inline-block;
+            text-decoration: none;
+            font-weight: 600;
+            color: #1a2e1a;
+            padding: 10px 20px;
+            border: 2px solid #f9c74f;
+            background: white;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 0.85rem;
+            transition: all 0.2s ease;
+        }
+
+        .face2 .btn-solucao-3d:hover {
+            background-color: #f9c74f;
+            color: white;
+            transform: scale(1.02);
+        }
+
+        /* ÁREA DAS SOLUÇÕES */
+        .solucao-area {
+            background: #f2f9ef;
+            border-radius: 48px;
+            padding: 32px;
+            margin-top: 40px;
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .solucao-area.ativa {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .solucao-area h3 {
+            color: #1e5e1e;
+            margin-bottom: 16px;
+            font-size: 1.8rem;
+        }
+
+        .solucao-area ul {
+            margin-left: 24px;
+            margin-top: 12px;
+            margin-bottom: 16px;
+        }
+
+        .solucao-area li {
+            margin: 8px 0;
+        }
+
+        .btn-fechar-solucao {
+            background: #d4e2cc;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 40px;
+            margin-top: 20px;
+            cursor: pointer;
+            font-weight: 600;
+            color: #1e5e1e;
+            transition: 0.2s;
+        }
+
+        .btn-fechar-solucao:hover {
+            background: #c0dbb3;
+        }
+
+        /* CALCULADORAS */
+        .calculadora-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            background: #eaf5e5;
+            border-radius: 40px;
+            padding: 32px;
+        }
+
+        .calc-card {
+            flex: 1;
+            background: white;
+            border-radius: 28px;
+            padding: 24px;
+            text-align: center;
+        }
+
+        .calc-card h3 {
+            margin-bottom: 16px;
+            color: #2a6b2a;
+        }
+
+        .calc-card input,
+        .calc-card select {
+            padding: 12px;
+            border-radius: 60px;
+            border: 1px solid #c0dcb3;
+            width: 80%;
+            margin: 12px 0;
+            text-align: center;
+            font-size: 1rem;
+        }
+
+        .calc-card button {
+            background: #2a7a2a;
+            color: white;
+            border: none;
+            padding: 10px 24px;
+            border-radius: 40px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+
+        .calc-card button:hover {
+            background: #1a5a1a;
+        }
+
+        .result {
+            margin-top: 18px;
+            font-weight: bold;
+            background: #eef7ea;
+            padding: 12px;
+            border-radius: 24px;
+        }
+
+        .impacto-nota {
+            text-align: center;
+            margin-top: 20px;
+            font-style: italic;
+            color: #3a6b3a;
+        }
+
+        /* RECURSOS */
+        .recursos-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            justify-content: center;
+        }
+
+        .recurso-card {
+            background: white;
+            border-radius: 28px;
+            padding: 28px;
+            flex: 1 1 250px;
+            text-align: center;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+            border: 1px solid #e1f0da;
+        }
+
+        .recurso-emoji {
+            font-size: 2.5rem;
+            display: block;
+            margin-bottom: 12px;
+        }
+
+        .recurso-card h3 {
+            color: #266b26;
+            margin-bottom: 12px;
+        }
+
+        .btn-recurso {
+            display: inline-block;
+            margin-top: 16px;
+            background: #e9f5e5;
+            color: #1a5a1a;
+            padding: 8px 20px;
+            border-radius: 40px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+
+        .btn-recurso:hover {
+            background: #d4e8cc;
+        }
+
+        /* NEWSLETTER */
+        .newsletter {
+            background: linear-gradient(135deg, #d9eed3, #c2e0b9);
+            border-radius: 40px;
+            padding: 48px 32px;
+            text-align: center;
+            margin: 60px 0;
+        }
+
+        .newsletter h3 {
+            font-size: 1.8rem;
+            color: #1a4f1a;
+            margin-bottom: 12px;
+        }
+
+        .newsletter p {
+            margin-bottom: 24px;
+            font-size: 1.1rem;
+        }
+
+        .newsletter-form {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .newsletter-form input {
+            padding: 14px 20px;
+            border-radius: 60px;
+            border: none;
+            width: 280px;
+            font-size: 1rem;
+        }
+
+        .newsletter-form button {
+            background: #1a6b1a;
+            color: white;
+            border: none;
+            padding: 14px 28px;
+            border-radius: 60px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .newsletter-form button:hover {
+            background: #0f4f0f;
+        }
+
+        footer {
+            background: #0f2a0f;
+            color: #ccc;
+            padding: 40px 0;
+            margin-top: 40px;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .footer-logo h3 {
+            color: #f9c74f;
+            font-size: 1.5rem;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 24px;
+        }
+
+        .footer-links a {
+            color: #ccc;
+            text-decoration: none;
+        }
+
+        .footer-links a:hover {
+            color: #f9c74f;
+        }
+    </style>
+</head>
+<body>
+
+<div class="header-hero-unificado">
+    <header class="header">
+        <div class="container header-flex">
+            <div class="logo">
+                <h1>🌱 Agro Forte</h1>
+                <p>estufas para todos · futuro sustentável</p>
+            </div>
+            <nav class="nav">
+                <a href="#perfis">Perfis</a>
+                <a href="#impacto">Impacto</a>
+                <a href="#solucoes-dinamicas">Soluções</a>
+                <a href="#recursos">Recursos</a>
+            </nav>
+            <button class="menu-mobile" id="menuMobileBtn" aria-label="Menu">☰</button>
+        </div>
+    </header>
+
+    <div class="hero">
+        <div class="container">
+            <h2>🌿 Equilíbrio entre produção e meio ambiente</h2>
+        </div>
+    </div>
+</div>
+
+<main>
+    <div class="container">
+        <section id="perfis">
+            <h2 class="section-title">👥 Para cada realidade, uma estufa sustentável</h2>
+            <div class="cards-grid" id="cardsGrid">
+                <!-- Card 1: Restaurantes - Estilo expansivo -->
+                <div class="card-expansivo" data-perfil="restaurante">
+                    <div class="imgbox">
+                        <img src="img/restaurante.jpg" alt="Restaurante com estufa sustentável">
+                    </div>
+                    <div class="content-expansivo">
+                        <h3>Restaurantes</h3>
+                        <div class="descricao-card">Ervas frescas & flores comestíveis</div>
+                        <p class="descricao-card">Cardápio sustentável, redução de custos e rastreabilidade direto da estufa gourmet.</p>
+                        <button class="btn-solucao-card" data-perfil="restaurante">Ver soluções</button>
+                    </div>
+                </div>
+
+                <!-- Card 2: Famílias Rurais - Estilo expansivo -->
+                <div class="card-expansivo" data-perfil="familiarural">
+                    <div class="imgbox">
+                        <img src="img/familia_rural.jpg" alt="Família rural com estufa">
+                    </div>
+                    <div class="content-expansivo">
+                        <h3>Famílias Rurais</h3>
+                        <div class="descricao-card">Autossuficiência o ano todo</div>
+                        <p class="descricao-card">Segurança alimentar, renda extra com excedentes e cultivo de medicinais.</p>
+                        <button class="btn-solucao-card" data-perfil="familiarural">Ver soluções</button>
+                    </div>
+                </div>
+
+                <!-- Card 3: Escolas - Estilo expansivo -->
+                <div class="card-expansivo" data-perfil="professores">
+                    <div class="imgbox">
+                        <img src="img/escola.jpg" alt="Escola com estufa educativa">
+                    </div>
+                    <div class="content-expansivo">
+                        <h3>Escolas</h3>
+                        <div class="descricao-card">Laboratório vivo pedagógico</div>
+                        <p class="descricao-card">Ciências, empreendedorismo e alimentação saudável na prática com estufa educativa.</p>
+                        <button class="btn-solucao-card" data-perfil="professores">Ver soluções</button>
+                    </div>
+                </div>
+
+                <!-- Card 4: Moradores Urbanos - Estilo 3D (400x300) -->
+                <div class="card-3d" data-perfil="urbanos">
+                    <div class="face1">
+                        <div class="imgbox">
+                            <img src="img/cidade.jpg" alt="Moradores Urbanos">
+                            <h3>Moradores Urbanos</h3>
+                        </div>
+                    </div>
+                    <div class="face2">
+                        <div class="content">
+                            <div class="descricao-destaque-3d">Estufa vertical / varanda</div>
+                            <p>Temperos e medicinais sem agrotóxico, mesmo em pequenos espaços.</p>
+                            <button class="btn-solucao-3d" data-perfil="urbanos">Ver soluções</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 5: Pequenos Agricultores - Estilo 3D (400x300) -->
+                <div class="card-3d" data-perfil="agricultor">
+                    <div class="face1">
+                        <div class="imgbox">
+                            <img src="img/familia_rural2.jpg" alt="Pequenos Agricultores">
+                            <h3>Pequenos Agricultores</h3>
+                        </div>
+                    </div>
+                    <div class="face2">
+                        <div class="content">
+                            <div class="descricao-destaque-3d">Alta produtividade + mercado</div>
+                            <p>Estufa de alto valor agregado e conexão com feiras, restaurantes e agroindústria.</p>
+                            <button class="btn-solucao-3d" data-perfil="agricultor">Ver soluções</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="solucaoDinamica" class="solucao-area">
+                <div id="conteudoSolucao">
+                    <p style="text-align: center;">✨ Clique em um dos perfis acima para ver as soluções personalizadas de estufa + sustentabilidade.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- IMPACTO AMBIENTAL -->
+        <section id="impacto">
+            <h2 class="section-title">📊 Quanto você pode economizar?</h2>
+            <div class="calculadora-container">
+                <div class="calc-card">
+                    <h3>💧 Economia de água</h3>
+                    <p>Área da estufa (m²)</p>
+                    <input type="number" id="areaAgua" value="20" min="1">
+                    <button id="calcAgua">Calcular economia</button>
+                    <div id="resultAgua" class="result">Estufa economiza até 64% de água</div>
+                </div>
+                <div class="calc-card">
+                    <h3>🌎 Carbono evitado</h3>
+                    <p>Escolha seu perfil</p>
+                    <select id="tipoPerfilCarbono">
+                        <option value="restaurante">Restaurante (ervas e flores)</option>
+                        <option value="familiarural">Família rural</option>
+                        <option value="urbano">Morador urbano</option>
+                        <option value="agricultor">Pequeno agricultor</option>
+                        <option value="escola">Escola/professores</option>
+                    </select>
+                    <button id="calcCarbono">Calcular impacto</button>
+                    <div id="resultCarbono" class="result">Redução de CO₂ ao produzir localmente</div>
+                </div>
+            </div>
+            <p class="impacto-nota">🌿 Cultivar perto de quem consome = menos transporte + mais sabor e saúde.</p>
+        </section>
+
+        <!-- RECURSOS -->
+        <section id="recursos">
+            <h2 class="section-title">📚 Materiais gratuitos</h2>
+            <div class="recursos-grid">
+                <div class="recurso-card">
+                    <span class="recurso-emoji">📋</span>
+                    <h3>Checklist da estufa</h3>
+                    <p>Lista de materiais e passo a passo para começar.</p>
+                    <a href="#" class="btn-recurso">Baixar PDF →</a>
+                </div>
+                <div class="recurso-card">
+                    <span class="recurso-emoji">📊</span>
+                    <h3>Planilha de custos</h3>
+                    <p>Calcule investimento e retorno da sua estufa.</p>
+                    <a href="#" class="btn-recurso">Baixar Excel →</a>
+                </div>
+                <div class="recurso-card">
+                    <span class="recurso-emoji">🍯</span>
+                    <h3>E-book de receitas</h3>
+                    <p>10 receitas sustentáveis da estufa para a mesa.</p>
+                    <a href="#" class="btn-recurso">Baixar e-book →</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- NEWSLETTER -->
+        <div class="newsletter">
+            <h3>📧 Receba novidades e guias exclusivos</h3>
+            <p>Cadastre-se para receber materiais gratuitos e acompanhar as soluções que vamos desenvolver.</p>
+            <form id="formNewsletter" class="newsletter-form">
+                <input type="email" placeholder="Seu melhor e-mail" required>
+                <button type="submit">Quero aprender →</button>
+            </form>
+        </div>
+    </div>
+</main>
+
+<footer>
+    <div class="container">
+        <div class="footer-content">
+            <div class="footer-logo">
+                <h3>🌱 Agro Forte</h3>
+                <p>futuro sustentável</p>
+            </div>
+            <div class="footer-links">
+                <a href="#perfis">Perfis</a>
+                <a href="#impacto">Impacto</a>
+                <a href="#recursos">Recursos</a>
+            </div>
+            <div class="footer-copy">
+                <p>© 2025 Agro Forte - Conteúdo livre para transformar produção e meio ambiente.</p>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const navLinks = document.querySelectorAll('.nav a');
+        navLinks.forEach(link => {
+            const originalText = link.textContent;
+            link.innerHTML = `
+                <span class="nav-line-left"></span>
+                <span class="nav-text">${originalText}</span>
+                <span class="nav-line-right"></span>
+            `;
+        });
+
+        const menuBtn = document.getElementById('menuMobileBtn');
+        const nav = document.querySelector('.nav');
+        if (menuBtn && nav) {
+            menuBtn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                nav.classList.toggle('aberto');
+            });
+            
+            const navLinksMobile = nav.querySelectorAll('a');
+            navLinksMobile.forEach(link => {
+                link.addEventListener('click', () => {
+                    nav.classList.remove('aberto');
+                });
+            });
+        }
+        
+        const solucoesPorPerfil = {
+            restaurante: `<h3>🍽️ Soluções para Restaurantes</h3><p><strong>Estufa de ervas finas e flores comestíveis:</strong> reduza custos, rastreabilidade e pratos exclusivos.</p><ul><li>Modelos gourmet 2 a 10m²</li><li>Manjericão, alecrim, capuchinha, orégano, flores comestíveis</li><li>Economia de até 70% em ervas frescas</li><li>Cardápio regenerativo e ingredientes colhidos na hora</li></ul><button class="btn-fechar-solucao" onclick="window.fecharSolucao()">Fechar</button>`,
+            familiarural: `<h3>👨‍🌾 Famílias Rurais</h3><p><strong>Autossuficiência com estufa de baixo custo:</strong> produção anual de hortaliças e medicinais.</p><ul><li>Materiais regionais (bambu, lona reciclada)</li><li>Segurança alimentar: hortelã, boldo, alface, rúcula</li><li>Renda extra com excedentes</li><li>Compostagem e água de chuva</li></ul><button class="btn-fechar-solucao" onclick="window.fecharSolucao()">Fechar</button>`,
+            professores: `<h3>📚 Escolas e Pedagogia</h3><p><strong>Estufa laboratório vivo:</strong> integração curricular e alimentação saudável.</p><ul><li>Projetos interdisciplinares</li><li>Materiais recicláveis (menos de R$200)</li><li>Planos de aula prontos</li><li>Feira de trocas e merenda escolar</li></ul><button class="btn-fechar-solucao" onclick="window.fecharSolucao()">Fechar</button>`,
+            urbanos: `<h3>🏙️ Moradores Urbanos</h3><p><strong>Estufa vertical ou varanda:</strong> temperos e medicinais em pequenos espaços.</p><ul><li>Estruturas com PVC, pallets ou garrafas PET</li><li>Manjericão, hortelã, pimenta, salsa</li><li>Irrigação por garrafa pet (R$0)</li><li>Compostagem doméstica e adubação natural</li></ul><button class="btn-fechar-solucao" onclick="window.fecharSolucao()">Fechar</button>`,
+            agricultor: `<h3>🚜 Pequenos Agricultores</h3><p><strong>Estufa de alto valor agregado:</strong> aumento de renda com cultivos protegidos.</p><ul><li>Pimentas especiais, microverdes, tomates cereja</li><li>Estufa 50-200m², retorno em até 8 meses</li><li>Agregação de valor: geleias, molhos, desidratados</li><li>Conexão com restaurantes e PAA/PNAE</li></ul><button class="btn-fechar-solucao" onclick="window.fecharSolucao()">Fechar</button>`
+        };
+        
+        const solucaoDiv = document.getElementById('solucaoDinamica');
+        const conteudoSolucao = document.getElementById('conteudoSolucao');
+        
+        window.mostrarSolucao = function(perfil) {
+            if (solucoesPorPerfil[perfil]) {
+                conteudoSolucao.innerHTML = solucoesPorPerfil[perfil];
+                solucaoDiv.classList.add('ativa');
+                solucaoDiv.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            } else {
+                conteudoSolucao.innerHTML = `<p>🧩 Soluções em breve!</p><button class="btn-fechar-solucao" onclick="window.fecharSolucao()">Fechar</button>`;
+                solucaoDiv.classList.add('ativa');
+            }
+        };
+        
+        window.fecharSolucao = function() {
+            solucaoDiv.classList.remove('ativa');
+            conteudoSolucao.innerHTML = `<p style="text-align: center;">✨ Clique em um dos perfis acima para ver as soluções personalizadas de estufa + sustentabilidade.</p>`;
+        };
+        
+        // Eventos para os botões dos cards expansivos
+        document.querySelectorAll('.btn-solucao-card').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                window.mostrarSolucao(this.getAttribute('data-perfil'));
+            });
+        });
+        
+        // Eventos para os cards expansivos (clique no card)
+        document.querySelectorAll('.card-expansivo').forEach(card => {
+            card.addEventListener('click', function(e) {
+                if (e.target.classList.contains('btn-solucao-card')) return;
+                window.mostrarSolucao(this.getAttribute('data-perfil'));
+            });
+        });
+        
+        // Eventos para os cards 3D
+        document.querySelectorAll('.btn-solucao-3d').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                window.mostrarSolucao(this.getAttribute('data-perfil'));
+            });
+        });
+        
+        document.querySelectorAll('.card-3d').forEach(card => {
+            card.addEventListener('click', function(e) {
+                if (e.target.classList.contains('btn-solucao-3d')) return;
+                window.mostrarSolucao(this.getAttribute('data-perfil'));
+            });
+        });
+        
+        // Calculadoras
+        document.getElementById('calcAgua')?.addEventListener('click', () => {
+            let area = parseFloat(document.getElementById('areaAgua').value);
+            if (isNaN(area) || area <= 0) area = 20;
+            const tradicional = area * 70, estufa = area * 25, eco = tradicional - estufa;
+            const perc = ((eco / tradicional) * 100).toFixed(0);
+            document.getElementById('resultAgua').innerHTML = `💧 Tradicional: ${tradicional} L/mês<br>🌱 Estufa: ${estufa} L/mês<br>✅ Economia: ${eco} L (${perc}% menos água)`;
+        });
+        
+        document.getElementById('calcCarbono')?.addEventListener('click', () => {
+            const tipo = document.getElementById('tipoPerfilCarbono').value;
+            const msgs = { restaurante: '🍽️ Restaurante: ~120 kg CO₂/ano evitados', familiarural: '👨‍🌾 Família rural: 80 kg CO₂/ano', urbano: '🏙️ Urbano: 50 kg CO₂/ano', agricultor: '🚜 Agricultor: até 200 kg CO₂/ano', escola: '📚 Escola: 30 kg CO₂/ano' };
+            document.getElementById('resultCarbono').innerHTML = `🌎 ${msgs[tipo] || 'Redução significativa de CO₂'}`;
+        });
+        
+        // Newsletter
+        document.getElementById('formNewsletter')?.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const email = this.querySelector('input').value;
+            if (email) alert(`📧 Obrigado, ${email}! Em breve você receberá materiais exclusivos.`);
+            this.reset();
+        });
+        
+        document.querySelectorAll('.btn-recurso').forEach(btn => btn.addEventListener('click', (e) => { e.preventDefault(); alert('📘 Material em breve! Cadastre-se na newsletter.'); }));
+    });
+</script>
+</body>
+</html>
